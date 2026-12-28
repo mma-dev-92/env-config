@@ -41,3 +41,13 @@ sudo pacman -S python-black python-isort
 pip install pynvim
 ```
 
+
+## luacheck
+
+The Lua linter is not installed by Mason: its release (1.2.0) crashes on Lua 5.5.
+On a system with Lua 5.5, install the development version and put it on `PATH`:
+
+```shell
+luarocks --lua-version=5.5 --local install --dev luacheck
+ln -s ~/.luarocks/bin/luacheck ~/.local/bin/luacheck
+```
