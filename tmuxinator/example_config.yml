@@ -1,5 +1,6 @@
 name: wrk
-root: ~/Projects/cdcpf
+# the directory tmuxinator is started from
+root: <%= Dir.pwd %>
 
 windows:
   - cli-tools:
