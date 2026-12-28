@@ -41,21 +41,20 @@ export PATH="$HOME/.local/bin:$PATH"   # make sure ~/.bashrc or the distro does 
 
 ### Ask me first
 
-1. Which terminal: the one already installed (e.g. Ghostty) or Kitty?
-2. Which optional tools do I want this time?
-3. Git name and email, if `git config --global user.name` is empty.
+1. Which optional tools do I want this time?
+2. Git name and email, if `git config --global user.name` is empty.
 
 ### Order
 
 Base packages: `git curl unzip gcc make` and a [Nerd Font](https://www.nerdfonts.com/)
-(`ttf-jetbrains-mono-nerd`, or `ttf-hack-nerd` for Kitty).
+(`ttf-jetbrains-mono-nerd`).
 
 | Step | Tool | Notes | Required |
 |------|------|-------|----------|
 | 1 | Neovim (editor) | [nvim/nvim.md](nvim/nvim.md) | yes |
 | 2 | tmux (terminal multiplexer) | [tmux/tmux.md](tmux/tmux.md) | yes |
 | 3 | oh-my-posh (prompt) | [oh-my-posh/oh-my-posh.md](oh-my-posh/oh-my-posh.md) | yes |
-| 4 | Terminal | [ghostty/ghostty.md](ghostty/ghostty.md) or [kitty/kitty.md](kitty/kitty.md) | one of them |
+| 4 | Terminal | [ghostty/ghostty.md](ghostty/ghostty.md) | yes |
 | 5 | yazi (file manager) | [yazi/yazi.md](yazi/yazi.md) | optional |
 | 6 | lazygit (git) | [lazygit/README.md](lazygit/README.md) | optional |
 | 7 | tmuxinator (tmux session layouts) | [tmuxinator/README.md](tmuxinator/README.md) | optional |
