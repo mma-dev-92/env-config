@@ -16,7 +16,7 @@ return {
 		require("conform").setup({
 			formatters_by_ft = {
 				lua = { "stylua" },
-				python = { "isort", "black" },
+				python = { "ruff_organize_imports", "black" },
 			},
 			format_on_save = {
 				timeout_ms = 500,

@@ -9,13 +9,13 @@ No need for the introduction. The config is in `nvim/nvim`.
 - A C compiler and `tree-sitter-cli` (for the parsers).
 - `ripgrep` and `fd` (search in Telescope).
 - `nodejs` and `npm` (Mason needs them for `pyright`).
-- `black`, `isort`, `ruff` (Python formatting and linting; Arch: `python-black python-isort ruff`).
+- `black`, `ruff` (Python formatting, import sorting and linting; Arch: `python-black ruff`).
 - `lua` and `luarocks` (for `luacheck`).
 
 Arch:
 
 ```bash
-sudo pacman -S --needed neovim tree-sitter-cli ripgrep fd nodejs npm python-black python-isort ruff lua luarocks gcc
+sudo pacman -S --needed neovim tree-sitter-cli ripgrep fd nodejs npm python-black ruff lua luarocks gcc
 ```
 
 ## Setup
