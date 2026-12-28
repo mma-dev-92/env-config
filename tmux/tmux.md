@@ -1,53 +1,33 @@
 # TMUX
 
-Tmux is terminal multiplexer, useful for session management.
+Tmux is terminal multiplexer, useful for session management. The prefix is `Ctrl+s`.
 
-## Installation (on Ubuntu 22.04)
+## Setup
 
-Start with installing tmux (not via package manager, since the official repository contains an older version).
-First, install all dependencies and tools for compiling the source.
-```shell
-sudo apt update
-sudo apt install -y automake build-essential pkg-config libevent-dev libncurses5-dev bison
-```
-Next, clone the source code from official fit repo.
-```shell
-git clone https://github.com/tmux/tmux.git
-cd tmux
-git fetch --tags
-# and checkout the newest version tag
-git checkout <newest version tag>
-```
+Install `tmux` with the package manager. The config expects everything under `~/.config/tmux`,
+and `~/.tmux.conf` must not exist.
 
-Now we are ready to install tmux.
-```shell
-sh autogen.sh
-./configure --prefix=/usr/local  # set installation dir to /usr/local/bin
-make
-sudo make install
+```bash
+mkdir -p ~/.config/tmux/plugins
+ln -s "$REPO/tmux/tmux.conf" ~/.config/tmux/tmux.conf
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+
+# install the plugins using a temporary server
+tmux -L setup new -d -s s
+tmux -L setup run-shell "$HOME/.config/tmux/plugins/tpm/bin/install_plugins"
+tmux -L setup kill-server
 ```
 
-## TMUX configuration
+A tmux server that is already running keeps its old settings until it is restarted
+(ask before stopping it).
 
-To configure tmux, first create .tmux folder in the home directory. 
+## Check
 
-```shell
-mkdir ~/.tmux
-touch ~/.tmux/tmux.conf
-```
+- `ls ~/.config/tmux/plugins` lists `tmux` (catppuccin) and `vim-tmux-navigator`.
+- In a new session the status bar is at the top, window tabs show the window name.
+- `Ctrl+h/j/k/l` moves between panes and Neovim splits (needs the Neovim config from this repo).
 
-Set env variable pointing to a tmux configuration file. Add the following line to the end of your `~/.bashrc` file.
+## Notes
 
-```shell
-export TMUX_CONF=~/.tmux/tmux.conf
-```
-
-Next, install the tmux package manager.
-
-```shell
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-```
-
-
-
-
+- `prefix j` goes up and `prefix k` goes down in the current config.
+- On Omarchy, do not run `omarchy refresh tmux`: it writes the defaults through the link into this repo.

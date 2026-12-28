@@ -2,37 +2,19 @@
 
 Yazi is a cli file manager for linux. It is extremely fast (written in rust) and high configurable.
 
-## Installation
+## Setup
 
-First, install rustup (with the default options).
+Install `yazi` with the package manager. If the distro does not have it, use the official
+[release binaries](https://github.com/sxyazi/yazi/releases).
 
-```shell
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-sudo mv $HOME/.cargo/bin/* /usr/local/bin
+```bash
+mkdir -p ~/.config/yazi
+ln -s "$REPO/yazi/yazi/yazi.toml" ~/.config/yazi/yazi.toml
+curl -fL https://raw.githubusercontent.com/catppuccin/yazi/main/themes/macchiato/catppuccin-macchiato-green.toml \
+  -o ~/.config/yazi/theme.toml
 ```
 
-Next, clone and compile source code.
-```shell
-git clone https://github.com/sxyazi/yazi.git
-cd yazi
-cargo build --release --locked
-sudo mv target/release/yazi /usr/local/bin
-cd
-sudo rm -rf yazi
-```
+## Check
 
-## Theme configuration 
-
-First, create configuration file for yazi
-
-```shell
-mkdir ~/.config/yazi
-touch ~/.config/yazi/yazi.toml
-touch ~/.config/yazi/theme.toml
-```
-
-Next, copy content of [this file][https://github.com/catppuccin/yazi/blob/main/themes/macchiato/catppuccin-macchiato-green.toml] to the `yazi.toml` file.
-
-## Configuration file
-
-At the end copy `yazi.toml` file from yazi direcdtory to `~/.config/yazi` dir.
+`yazi` starts without config errors and shows hidden files. Newer yazi versions call the
+`[manager]` section of `yazi.toml` `[mgr]`: if the settings are ignored, rename it.

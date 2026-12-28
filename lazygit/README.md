@@ -1,33 +1,21 @@
 # lazygit
 
-## Instalation
+## Setup
 
-To install lazygit, simply exetute those commands
+Install `lazygit` with the package manager, or from the
+[release page](https://github.com/jesseduffield/lazygit/releases) into `~/.local/bin`.
 
-```{shell}
-LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[0-9.]+')
-curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
-sudo tar xf lazygit.tar.gz -C /usr/local/bin lazygit
-lazygit --version
-rm -rf lazygit.tar.gz
-```
+## Color Theme (Catppuccin Macchiato)
 
-## Color Theme
-
-To set theme to catpuccin, first clone git repo
-
-```{shell}
+```bash
 git clone https://github.com/catppuccin/lazygit.git ~/.config/catppuccin-lazygit
+mkdir -p ~/.config/lazygit && touch ~/.config/lazygit/config.yml
 ```
 
-Pick the theme you want, for example:
-```{shell}
-~/.config/catppuccin-lazygit/themes/macchiato/blue.yml
+Add this alias to `~/.bashrc` (only once):
+
+```bash
+alias lazygit='lazygit --use-config-file="$HOME/.config/lazygit/config.yml,$HOME/.config/catppuccin-lazygit/themes-mergable/macchiato/blue.yml"'
 ```
 
-Set alias in `~/.bashrc` file
-```{shell}
-alias lazygit='lazygit --use-config-file="$XDG_CONFIG_HOME/lazygit/config.yml,$XDG_CONFIG_HOME/catppuccin-lazygit/themes/macchiato/blue.yml"'
-```
-
-
+Check the theme path in the cloned repo before adding the alias, as its folders may have been renamed.

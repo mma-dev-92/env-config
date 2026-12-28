@@ -2,32 +2,23 @@
 
 Kitty is a terminal emulator. It is fast and highly customizable.
 
-First install kitty (the latest release). 
+## Setup
 
-```shell
-curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
-# mv it to /usr/local
-sudo mv ~/.local/kitty.app /usr/local/
-# and create symlinks
-sudo ln -s /usr/local/kitty.app/bin/kitty /usr/local/bin/kitty
-sudo ln -s /usr/local/kitty.app/bin/kitten /usr/local/bin/kitten
-# register kitty as a terminal emulator
-sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/local/bin/kitty 50
-# and set it as the default one
-sudo update-alternatives --config x-terminal-emulator
+Install `kitty` with the package manager (or the official
+[installer](https://sw.kovidgoyal.net/kitty/binary/) if the package is very old), and the
+Hack Nerd Font (`ttf-hack-nerd`).
+
+```bash
+mkdir -p ~/.config/kitty
+ln -s "$REPO/kitty/kitty.conf" ~/.config/kitty/kitty.conf
 ```
 
-Then create directories for configuration files and color themes.
-```shell
-mkdir ~/.config/kitty
-cp ./kitty/kitty.conf ~/.config/kitty/
+`kitty.conf` includes `current-theme.conf`, which is created by choosing the theme:
+
+```bash
+kitten themes --reload-in=all Catppuccin-Macchiato
 ```
 
-Install Hack Nerd Font from [here](https://www.nerdfonts.com/font-downloads). 
+This command can also edit `kitty.conf`, so check `git diff` afterwards.
 
-Last but not least, set color-theme for kitty (I love Catppuccin-Macchiato).
-
-```shell
-kitten theme
-```
-
+Ask before making kitty the default terminal; how to do that depends on the distro.

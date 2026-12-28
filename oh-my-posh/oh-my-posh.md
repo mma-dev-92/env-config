@@ -1,27 +1,33 @@
 # Oh-my-posh
 
-It is nice to set up oh-my-posh. To do it, just follow those instructions. First, install it
-(for x86_64; `curl` is used, since `wget` is not installed on every distro).
+Prompt for bash, using the theme `my-theme.omp.json`. It needs a
+[Nerd Font](https://www.nerdfonts.com/) in the terminal.
 
-```shell
-mkdir -p ~/.local/bin
+## Setup
+
+Install the release binary (use `posh-linux-arm64` on ARM):
+
+```bash
 curl -fL https://github.com/JanDeDobbeleer/oh-my-posh/releases/latest/download/posh-linux-amd64 -o ~/.local/bin/oh-my-posh
 chmod +x ~/.local/bin/oh-my-posh
 ```
 
-Make sure `~/.local/bin` is on your `PATH`.
+Link the theme and load it at the end of `~/.bashrc` (add the line only once):
 
-Link `my-theme.omp.json` from the cloned repository (run from its root directory).
-
-```shell
+```bash
 mkdir -p ~/.config/poshthemes
-ln -s "$PWD/oh-my-posh/my-theme.omp.json" ~/.config/poshthemes/my-theme.omp.json
+ln -s "$REPO/oh-my-posh/my-theme.omp.json" ~/.config/poshthemes/my-theme.omp.json
+
+cp ~/.bashrc ~/.bashrc.bak.$(date +%s)
+cat >> ~/.bashrc <<'EOT'
+
+# oh-my-posh prompt
+command -v oh-my-posh >/dev/null && eval "$(oh-my-posh init bash --config ~/.config/poshthemes/my-theme.omp.json)"
+EOT
 ```
 
-Add the following line to the end of the `~/.bashrc` file.
+On Omarchy this replaces the `starship` prompt. Nothing else has to be changed.
 
-```shell
-eval "$(oh-my-posh init bash --config ~/.config/poshthemes/my-theme.omp.json)"
-```
+## Check
 
-The terminal needs a [Nerd Font](https://www.nerdfonts.com/) to show the icons.
+Open a new terminal: the prompt shows user@host, the path and the git branch, with icons.

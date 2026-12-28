@@ -1,53 +1,55 @@
 # nvim
 
-No need for the introduction.
+No need for the introduction. The config is in `nvim/nvim`.
 
-## Installation
+## Requirements
 
-First, clone the github repo.
+- Neovim 0.12 or newer. If the distro package is older, use the official
+  [release](https://github.com/neovim/neovim/releases).
+- A C compiler and `tree-sitter-cli` (for the parsers).
+- `ripgrep` and `fd` (search in Telescope).
+- `nodejs` and `npm` (Mason needs them for `pyright`).
+- `black`, `isort`, `ruff` (Python formatting and linting; Arch: `python-black python-isort ruff`).
+- `lua` and `luarocks` (for `luacheck`).
 
-```shell
-git clone git@github.com:neovim/neovim.git
+Arch:
+
+```bash
+sudo pacman -S --needed neovim tree-sitter-cli ripgrep fd nodejs npm python-black python-isort ruff lua luarocks gcc
 ```
 
-To build from source, first install all dependencies.
-```shell
-sudo apt-get install ninja-build gettext cmake unzip curl build-essential
+## Setup
+
+Back up existing Neovim folders (see the rules in the main README), then:
+
+```bash
+ln -s "$REPO/nvim/nvim" ~/.config/nvim
+
+# plugins, at the versions recorded in lazy-lock.json
+nvim --headless "+Lazy! restore" +qa
+# language servers and formatter, then syntax parsers
+nvim --headless -c "MasonInstall lua-language-server pyright stylua" \
+  -c "lua require('nvim-treesitter').install({'c','lua','python','markdown'}):wait(300000)" -c qa
 ```
-
-Navigate to the directory containing cloned neovim repo and execute the following commands
-to compile it from the source.
-```shell
-make CMAKE_BUILD_TYPE=RelWithDebInfo
-```
-
-Now, it is time to create a deb package and install it.
-```shell
-cd build
-sudo cpack -G DEB && sudo dpkg -i nvim-linux64.deb
-nvim --version  # to check if the installation was successful
-```
-
-Remove the directory containing cloned repo, you do not need it anymore.
-
-## Configuration files
-
-Copy the `nvim/nvim` directory to the location for your nvmi configuration.
-
-## Python packages:
-
-```shell
-sudo pacman -S python-black python-isort
-pip install pynvim
-```
-
 
 ## luacheck
 
-The Lua linter is not installed by Mason: its release (1.2.0) crashes on Lua 5.5.
-On a system with Lua 5.5, install the development version and put it on `PATH`:
+The Lua linter is not installed by Mason: the 1.2.0 release crashes on Lua 5.5.
 
-```shell
+If `lua -v` says 5.5, install the development version:
+
+```bash
 luarocks --lua-version=5.5 --local install --dev luacheck
 ln -s ~/.luarocks/bin/luacheck ~/.local/bin/luacheck
 ```
+
+On older Lua, use the distro's `luacheck` package or `luarocks --local install luacheck`.
+
+## Check
+
+- `luacheck --version` runs.
+- `:checkhealth`, `:Lazy` and `:Mason` show no errors. Warnings about missing Perl, Ruby,
+  Python providers or unused languages are fine.
+- In a Python file there is syntax highlighting, and `gd` and `K` work.
+
+Known: `luacheck` reports `vim` as an undefined global in the Neovim config files.
