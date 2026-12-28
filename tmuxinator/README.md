@@ -7,10 +7,12 @@ Recreates tmux session layouts.
 Install it with the package manager if available, otherwise with Ruby:
 
 ```bash
-gem install --user-install tmuxinator
+# erb is not part of the ruby package on every distro (e.g. Arch)
+gem install --user-install erb tmuxinator
+ln -s "$(gem env user_gemhome)/bin/tmuxinator" ~/.local/bin/tmuxinator
 ```
 
-Then make sure the gem `bin` directory is on `PATH` (the installer prints it).
+Check with `tmuxinator version` and `tmuxinator doctor`.
 
 `example_config.yml` is a template for a project (it uses `yazi`, `lazygit` and `nvim`).
 Copy it, do not link it, and adjust `name` and `root`:
